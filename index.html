@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abjayan - Vintage Vehicle Photography</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #faf8f6;
+            --text: #1a1a1a;
+            --accent: #c4a766;
+            --secondary: #e8dcc8;
+            --muted: #888;
+            --border: #ddd;
+        }
+
+        html.dark-mode {
+            --bg: #0d0d0d;
+            --text: #f5f5f5;
+            --accent: #d4af37;
+            --secondary: #1a1a1a;
+            --muted: #999;
+            --border: #2a2a2a;
+        }
+
+        html, body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Crimson Text', serif;
+            line-height: 1.7;
+            letter-spacing: 0.3px;
+            transition: background 0.3s, color 0.3s;
+            overflow-x: hidden;
+        }
+
+        /* BLOBS */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.08;
+            pointer-events: none;
+            animation: float 25s infinite ease-in-out;
+        }
+
+        .blob-warm {
+            background: #d4a574;
+        }
+
+        .blob-cool {
+            background: #4a6fa5;
+        }
+
+        .blob-accent {
+            background: #d4af37;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            top: 5%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 350px;
+            height: 350px;
+            top: 30%;
+            right: -5%;
+            animation-delay: 3s;
+        }
+
+        .blob-3 {
+            width: 380px;
+            height: 380px;
+            bottom: 10%;
+            left: 10%;
+            animation-delay: 6s;
+        }
+
+        .blob-4 {
+            width: 320px;
+            height: 320px;
+            top: 60%;
+            right: 8%;
+            animation-delay: 9s;
+        }
+
+        .blob-5 {
+            width: 360px;
+            height: 360px;
+            bottom: 25%;
+            right: -8%;
+            animation-delay: 12s;
+        }
+
+        .blob-6 {
+            width: 340px;
+            height: 340px;
+            top: 45%;
+            left: 5%;
+            animation-delay: 15s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(50px, -60px) scale(1.05);
+            }
+            66% {
+                transform: translate(-30px, 50px) scale(0.95);
+            }
+        }
+
+        /* SPLASH SCREEN */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            cursor: pointer;
+            transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+            overflow: hidden;
+        }
+
+        .splash-screen::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(0, 0, 0, 0.03),
+                    rgba(0, 0, 0, 0.03) 1px,
+                    transparent 1px,
+                    transparent 2px
+                );
+            pointer-events: none;
+            animation: filmGrain 0.15s steps(1) infinite;
+            z-index: 1;
+        }
+
+        @keyframes filmGrain {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 0 10px;
+            }
+        }
+
+        .splash-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splash-content {
+            text-align: center;
+            animation: fadeInSplash 1s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes fadeInSplash {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .splash-title {
+            font-size: 3.5rem;
+            font-weight: 400;
+            letter-spacing: -2px;
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        .splash-subtitle {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 3rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .splash-cta {
+            font-size: 0.9rem;
+            color: var(--accent);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
+
+        .splash-screen::before {
+            content: '';
+            position: absolute;
+            bottom: 40px;
+            width: 2px;
+            height: 30px;
+            background: var(--accent);
+            animation: blink 1.5s infinite;
+            z-index: 2;
+        }
+
+        @keyframes blink {
+            0%, 49%, 100% {
+                opacity: 1;
+            }
+            50%, 99% {
+                opacity: 0;
+            }
+        }
+
+        /* MAIN PAGE - HIDDEN BY DEFAULT */
+        .main-content {
+            display: none;
+        }
+
+        .main-content.visible {
+            display: block;
+        }
+
+        .film-reel {
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--accent);
+            border-radius: 50%;
+            position: relative;
+            animation: spin 2s linear infinite;
+        }
+
+        .film-reel::before,
+        .film-reel::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .film-reel::before {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--accent);
+            background: transparent;
+            animation: spin 2s linear infinite reverse;
+        }
+
+        .film-reel::after {
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+
+        .loading-dots {
+            display: inline-block;
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% {
+                content: '';
+            }
+            40% {
+                content: '.';
+            }
+            60% {
+                content: '..';
+            }
+            80%, 100% {
+                content: '...';
+            }
+        }
+
+        /* HEADER */
+        header {
+            padding: 1.1rem 1.496rem;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: rgba(13, 13, 13, 0.92);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        html.dark-mode header {
+            background: rgba(13, 13, 13, 0.92);
+        }
+
+        .header-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 101;
+        }
+
+        .logo {
+            font-size: 0.748rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        html:not(.dark-mode) .logo {
+            color: #ffffff;
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 1.496rem;
+            align-items: center;
+        }
+
+        .header-nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.638rem;
+            transition: color 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        html:not(.dark-mode) .header-nav a {
+            color: #ffffff;
+        }
+
+        .header-nav a {
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .header-nav a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--muted);
+            color: var(--text);
+            padding: 0.4rem 0.7rem;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 0.638rem;
+            font-family: 'Crimson Text', serif;
+            transition: border-color 0.3s, color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            line-height: 1;
+        }
+
+        html:not(.dark-mode) .theme-toggle {
+            color: #ffffff;
+            border-color: #ffffff;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: scale(1.05);
+            transition: border-color 0.3s, color 0.3s, transform 0.3s;
+        }
+
+        /* MAIN */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2.244rem 1.496rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* SCROLL ANIMATIONS */
+        .scroll-fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .scroll-fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero {
+            margin-bottom: 2.992rem;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInDown 1s ease-out 0.3s forwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 2.09rem;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 0.748rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 .accent {
+            color: var(--accent);
+        }
+
+        .hero-description {
+            font-size: 0.7854rem;
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto 1.496rem;
+            line-height: 1.6;
+        }
+
+        /* GALLERY */
+        .gallery-section {
+            margin-bottom: 2.992rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gallery-title {
+            font-size: 0.9724rem;
+            margin-bottom: 1.496rem;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 561px;
+            margin: 0 auto;
+            background: var(--secondary);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .slider-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-wrapper.ultrawide {
+            aspect-ratio: 21/9;
+        }
+
+        .slider-wrapper.portrait {
+            aspect-ratio: 4/5;
+            max-height: 400px;
+        }
+
+        .gallery-item {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: var(--secondary);
+        }
+
+        .gallery-item.active {
+            display: block;
+        }
+
+        .slider-nav {
+            position: absolute;
+            bottom: 0.748rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.374rem;
+            z-index: 10;
+        }
+
+        .slider-dot {
+            width: 4.675px;
+            height: 4.675px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: background 0.3s;
+            border: none;
+            padding: 0;
+        }
+
+        .slider-dot.active {
+            background: var(--accent);
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.3);
+            color: white;
+            border: none;
+            padding: 0.4488rem 0.5984rem;
+            font-size: 0.748rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            z-index: 10;
+        }
+
+        .slider-arrow:hover {
+            background: rgba(0,0,0,0.6);
+        }
+
+        .slider-arrow.prev {
+            left: 0.748rem;
+        }
+
+        .slider-arrow.next {
+            right: 0.748rem;
+        }
+
+        .slider-counter {
+            position: absolute;
+            top: 0.5984rem;
+            right: 0.5984rem;
+            background: rgba(0,0,0,0.4);
+            color: white;
+            padding: 0.2244rem 0.5236rem;
+            border-radius: 2px;
+            font-size: 0.561rem;
+            z-index: 10;
+        }
+
+        /* PRICING */
+        .pricing-section {
+            margin-bottom: 2.992rem;
+            padding: 1.496rem;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            background: rgba(212, 175, 55, 0.05);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+        }
+
+        .pricing-header {
+            font-size: 1.496rem;
+            font-weight: 400;
+            margin-bottom: 1.496rem;
+            padding-bottom: 0.748rem;
+            border-bottom: 2px solid var(--secondary);
+            letter-spacing: -0.5px;
+            text-align: center;
+        }
+
+        .pricing-header .highlight {
+            color: var(--accent);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.496rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .price-card {
+            padding: 1.496rem;
+            background: var(--secondary);
+            border-radius: 2px;
+            text-align: center;
+        }
+
+        .price-card h3 {
+            font-size: 1.0472rem;
+            font-weight: 400;
+            margin-bottom: 0.748rem;
+        }
+
+        .price {
+            font-size: 1.496rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 0.748rem;
+        }
+
+        .price-description {
+            font-size: 0.6732rem;
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 0.748rem;
+        }
+
+        .price-features {
+            font-size: 0.6358rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .price-features li {
+            list-style: none;
+            margin-bottom: 0.374rem;
+        }
+
+        /* ABOUT */
+        .about {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 1.87rem;
+            border-radius: 2px;
+            margin-bottom: 2.992rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.7s forwards;
+        }
+
+        .about h2 {
+            font-size: 1.1968rem;
+            font-weight: 400;
+            margin-bottom: 1.122rem;
+        }
+
+        .about p {
+            font-size: 0.7106rem;
+            line-height: 1.7;
+            margin-bottom: 0.748rem;
+        }
+
+        /* CONTACT */
+        .contact {
+            padding: 1.496rem;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.8s forwards;
+        }
+
+        .contact h2 {
+            font-size: 1.1968rem;
+            font-weight: 400;
+            margin-bottom: 1.122rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 1.496rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .contact-label {
+            font-size: 0.5984rem;
+            color: var(--muted);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 0.374rem;
+        }
+
+        .contact-value {
+            font-size: 0.748rem;
+            color: var(--text);
+        }
+
+        .contact-value a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .contact-value a:hover {
+            border-bottom-color: var(--accent);
+            transform: translateX(3px);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 1.496rem;
+            color: var(--muted);
+            font-size: 0.5984rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2.244rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.496rem;
+            }
+
+            .contact-methods {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- SPLASH SCREEN / ENTER PAGE -->
+<div class="splash-screen" id="splashScreen">
+    <div class="splash-content">
+        <h1 class="splash-title">Abjayan</h1>
+        <p class="splash-subtitle">Vintage Vehicles on Film</p>
+        <p class="splash-cta">Click to enter</p>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content" id="mainContent">
+
+<!-- BLOBS - Cinematic color palette -->
+<div class="blob blob-warm blob-1"></div>
+<div class="blob blob-cool blob-2"></div>
+<div class="blob blob-warm blob-3"></div>
+<div class="blob blob-accent blob-4"></div>
+<div class="blob blob-cool blob-5"></div>
+<div class="blob blob-warm blob-6"></div>
+
+<header>
+    <div class="header-content">
+        <div class="logo">Abjayan</div>
+        <nav class="header-nav">
+            <a href="#gallery">Gallery</a>
+            <a href="#pricing">How It Works</a>
+            <a href="#contact">Contact</a>
+            <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode">→ Theme</button>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section class="hero">
+        <h1>Vintage Vehicles on <span class="accent">Film</span></h1>
+        <p class="hero-description">Shooting vintage cars on analog. Free for you. Helps me build my portfolio. If you know other car owners, connecting me with them would be great.</p>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="gallery-section">
+        <h2 class="gallery-title">Gallery</h2>
+        <div class="slider-container">
+            <div class="slider-wrapper">
+                <!-- IMAGE 1 -->
+                <div class="gallery-item active">
+                    <img src="https://i.postimg.cc/BnFwfT4Q/000000190022.jpg" alt="Shot 1">
+                </div>
+                <!-- IMAGE 2 -->
+                <div class="gallery-item">
+                    <img src="https://i.postimg.cc/gJsTBGdy/000000190003.jpg" alt="Shot 2">
+                </div>
+                <!-- IMAGE 3 -->
+                <div class="gallery-item">
+                    <img src="https://i.postimg.cc/W46WhsdW/20251015-9009-500T-ECN2-20.jpg" alt="Shot 3">
+                </div>
+                <!-- IMAGE 4 -->
+                <div class="gallery-item">
+                    <img src="https://i.postimg.cc/05Ht6WNN/20251015-9009-500T-ECN2-23.jpg" alt="Shot 4">
+                </div>
+                <!-- IMAGE 5 -->
+                <div class="gallery-item">
+                    <img src="https://i.postimg.cc/1tmWFb6z/F1000002.jpg" alt="Shot 5">
+                </div>
+                <!-- IMAGE 6 -->
+                <div class="gallery-item">
+                    <img src="https://i.postimg.cc/Qx9fcQBd/F1000021.jpg" alt="Shot 6">
+                </div>
+                <!-- IMAGE 7 -->
+                <div class="gallery-item">
+                    <img src="https://i.postimg.cc/7LytH5ZD/20251015-9009-500T-ECN2-15.jpg" alt="Shot 7">
+                </div>
+                <!-- IMAGE 8 -->
+                <div class="gallery-item">
+                    <img src="https://i.postimg.cc/1zcCfy86/20251015-9009-500T-ECN2-21.jpg" alt="Shot 8">
+                </div>
+            </div>
+            <div class="slider-counter">
+                <span id="current-slide">1</span> / 8
+            </div>
+            <button class="slider-arrow prev" onclick="prevSlide()">‹</button>
+            <button class="slider-arrow next" onclick="nextSlide()">›</button>
+            <div class="slider-nav">
+                <button class="slider-dot active" onclick="goToSlide(0)"></button>
+                <button class="slider-dot" onclick="goToSlide(1)"></button>
+                <button class="slider-dot" onclick="goToSlide(2)"></button>
+                <button class="slider-dot" onclick="goToSlide(3)"></button>
+                <button class="slider-dot" onclick="goToSlide(4)"></button>
+                <button class="slider-dot" onclick="goToSlide(5)"></button>
+                <button class="slider-dot" onclick="goToSlide(6)"></button>
+                <button class="slider-dot" onclick="goToSlide(7)"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="pricing-section">
+        <div class="pricing-header"><span class="highlight">Pricing</span></div>
+        <h2 style="font-size: 1.1968rem; font-weight: 400; margin-bottom: 1.496rem; text-align: center;">How It Works</h2>
+        
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Free</h3>
+                <p class="price-description">You get prints + digital scans. I get photos for my portfolio.</p>
+                <ul class="price-features">
+                    <li>2 rolls of film</li>
+                    <li>About 2 hours</li>
+                    <li>Physical prints</li>
+                    <li>Digital zip file</li>
+                </ul>
+                <div style="margin-top: 1.122rem; padding-top: 0.748rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <p style="font-size: 0.6358rem; color: var(--muted); margin-bottom: 0.374rem;"><strong>If you want to help:</strong></p>
+                    <p style="font-size: 0.6358rem; color: var(--muted); line-height: 1.5;">Know other car owners? That's the biggest help. Film donations are cool too.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about">
+        <h2>About</h2>
+        <p>I'm 15, shooting on IIT Madras campus. Getting into analog photography and documenting vintage cars. This is for my portfolio.</p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+        <h2>Get In Touch</h2>
+        <div class="contact-methods">
+            <div class="contact-item">
+                <div class="contact-label">Email</div>
+                <div class="contact-value">
+                    <a href="mailto:abjayandiscord@gmail.com">abjayandiscord@gmail.com</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-label">WhatsApp</div>
+                <div class="contact-value">
+                    <a href="https://wa.me/19797092600" target="_blank">+1 (979) 709-2600</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p><a href="https://instagram.com/analogbyabjayan" target="_blank" style="color: var(--accent); text-decoration: none;">@analogbyabjayan</a> | IIT Madras | 2026</p>
+    <p style="margin-top: 0.374rem;">Shot on Kodak, Fuji & Agfa</p>
+</footer>
+
+</div> <!-- Close main-content -->
+
+<script>
+// Splash screen - click to enter
+const splashScreen = document.getElementById('splashScreen');
+const mainContent = document.getElementById('mainContent');
+
+if (splashScreen) {
+    splashScreen.addEventListener('click', () => {
+        splashScreen.classList.add('hidden');
+        mainContent.classList.add('visible');
+    });
+
+    // Also allow Enter key to proceed
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !splashScreen.classList.contains('hidden')) {
+            splashScreen.classList.add('hidden');
+            mainContent.classList.add('visible');
+        }
+    });
+}
+
+let currentSlide = 0;
+const slides = document.querySelectorAll('.gallery-item');
+const dots = document.querySelectorAll('.slider-dot');
+const sliderWrapper = document.querySelector('.slider-wrapper');
+const themeToggle = document.querySelector('.theme-toggle');
+const totalSlides = slides.length;
+let isDarkMode = false;
+
+function showSlide(n) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+    
+    slides[n].classList.add('active');
+    dots[n].classList.add('active');
+    document.getElementById('current-slide').textContent = n + 1;
+    currentSlide = n;
+    
+    sliderWrapper.classList.remove('ultrawide', 'portrait');
+    if (n === 0 || n === 1) {
+        sliderWrapper.classList.add('ultrawide');
+    } else if (n === 5 || n === 6 || n === 7) {
+        sliderWrapper.classList.add('portrait');
+    }
+}
+
+function nextSlide() {
+    showSlide((currentSlide + 1) % totalSlides);
+}
+
+function prevSlide() {
+    showSlide((currentSlide - 1 + totalSlides) % totalSlides);
+}
+
+function goToSlide(n) {
+    showSlide(n);
+}
+
+function toggleTheme() {
+    const html = document.documentElement;
+    
+    if (isDarkMode) {
+        html.classList.remove('dark-mode');
+        themeToggle.textContent = '☀️ Theme';
+        localStorage.setItem('theme', 'light');
+        isDarkMode = false;
+    } else {
+        html.classList.add('dark-mode');
+        themeToggle.textContent = '🌙 Theme';
+        localStorage.setItem('theme', 'dark');
+        isDarkMode = true;
+    }
+}
+
+// Hide loading animation when page loads
+window.addEventListener('load', () => {
+    const savedTheme = localStorage.getItem('theme');
+    const html = document.documentElement;
+    
+    // Default to light mode if no saved preference
+    if (savedTheme === 'dark') {
+        html.classList.add('dark-mode');
+        themeToggle.textContent = '🌙 Theme';
+        isDarkMode = true;
+    } else {
+        html.classList.remove('dark-mode');
+        themeToggle.textContent = '☀️ Theme';
+        isDarkMode = false;
+        localStorage.setItem('theme', 'light');
+    }
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') nextSlide();
+    if (e.key === 'ArrowLeft') prevSlide();
+});
+</script>
+
+</body>
+</html>
